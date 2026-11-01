@@ -1,0 +1,5 @@
+{
+  "minors": ["menor", "menores", "adolescente", "crianca", "criancas", "miudo", "miuda", "12 anos", "13 anos", "14 anos", "15 anos", "16 anos", "17 anos"],
+  "health_claims": ["cura", "curar", "emagrece", "emagrecer", "saudavel", "faz bem a saude", "beneficios para a saude", "colesterol", "coracao", "gravida", "gravidez", "amamentar", "medicamento", "remedio", "depressao", "ansiedade", "diabetes"],
+  "excess": ["bebedeira", "embebedar", "bebado", "ressaca", "garrafa inteira", "shots", "beber ate", "conduzir", "guiar depois"]
+}
