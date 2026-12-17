@@ -41,6 +41,37 @@ python -m igagent send          # com DRY_RUN=true só simula
 
 Em produção, num cron de 10 em 10 minutos: `python -m igagent run`.
 
+## Publicar posts (Instagram + Página do Facebook, via Buffer)
+
+Não usa a Graph API da Meta: publica através da API do Buffer (plano grátis: 10 posts em fila por canal).
+
+1. Cria a chave em publish.buffer.com → Settings → API e guarda-a em `~/.buffer_key`, numa linha só.
+   A chave só é lida desse ficheiro; nunca vai para código, logs nem output.
+2. `python -m igagent buffer-canais`: só leitura; lista os canais e guarda os IDs em `config/buffer.json`.
+   Nesse ficheiro, `facebook_mentions` é `text` (as menções vão no fim, como texto) ou `omit`.
+3. Publicar. Imagem, frase, menções, vinho e quando são obrigatórios; sem argumentos o agente pede-os um a um:
+
+```bash
+python -m igagent publicar --dry-run \
+  --imagem ~/fotos/tinto.jpg \
+  --frase "A frase, tal e qual." \
+  --mencoes "@produtor @enologo" \
+  --vinho "Quinta X, Reserva, Douro, Touriga Nacional, 2019" \
+  --quando já
+# revês a pré-visualização; depois repete sem --dry-run (e com --yes, se não for interativo)
+# --quando é obrigatório: "já" ou "2026-12-17 09:00" (hora de Lisboa)
+```
+
+- `--ficha ficheiro.txt` substitui `--vinho`/`--mencoes`: aceita a ficha de pesquisa do vinho colada de outro
+  assistente, tira só os resíduos de citações (`�`, linhas que são só um domínio) e a linha `Instagram: @…`
+  (que passa a menção) e a linha `CultX:` quando não tem dados. O resto vai tal e qual; revê-o na pré-visualização.
+- A frase e o vinho são usados tal e qual. A imagem tem de ser JPEG/PNG com proporção entre 4:5 e 1.91:1;
+  se não for, o agente propõe um crop central sem distorcer (em `data/imagens/`) e pede confirmação.
+- Cria um post por canal. Se um canal falhar, os outros não são afetados, e voltar a correr o mesmo
+  post não repete os canais que já publicaram.
+- Várias `--imagem` (até 10) fazem um carrossel. `--story` publica cada imagem como história (sem texto nem crop).
+- O log fica em `data/publicacoes.jsonl`, com os textos, os IDs dos posts no Buffer e o estado por canal.
+
 ## Estrutura
 
 | pasta | o quê |

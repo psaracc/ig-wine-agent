@@ -7,7 +7,7 @@ name = "igagent"
 version = "0.1.0"
 description = "Agente de comentários do Instagram com fila de aprovação, construído sobre nategoldai/instagram-agent"
 requires-python = ">=3.10"
-dependencies = ["requests>=2.31", "anthropic>=0.40"]
+dependencies = ["requests>=2.31", "anthropic>=0.40", "Pillow>=10"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
