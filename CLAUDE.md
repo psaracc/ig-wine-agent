@@ -10,6 +10,8 @@ sobre as skills do upstream `nategoldai/instagram-agent` (remote `upstream`).
 - Não implementar likes, follows, comentários em contas de terceiros, DMs a quem não escreveu primeiro, nem scraping.
 - Guardrails de vinho (menores, saúde, excesso) mandam sempre para a fila. Podes acrescentar termos, não remover.
 - Nunca registar nem imprimir tokens. `.env` e `data/` não vão para o git.
+- Publicação de posts só via Buffer (`igagent/publicar.py`), nunca pela Graph API da Meta. Chave só em `~/.buffer_key`.
+  Frase e detalhe do vinho são do utilizador: nunca gerar nem alterar. Nada real sem confirmação explícita.
 - Não editar `skills/` nem `templates/` (vêm do upstream); a lógica nova vai em `igagent/`.
 
 ## Trabalho

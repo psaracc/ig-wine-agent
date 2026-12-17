@@ -11,3 +11,4 @@ config/voice.md
 __pycache__/
 *.egg-info/
 *.zip
+config/buffer.json

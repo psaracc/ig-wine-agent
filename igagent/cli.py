@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -55,7 +56,18 @@ def _review(store: Store) -> None:
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(prog="igagent", description="Agente de comentários do Instagram")
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["publicar"]:
+        from .publicar import main as publicar
+        return publicar(argv[1:])
+    if argv[:1] == ["buffer-canais"]:
+        from .publicar import configure_channels
+        return configure_channels()
+
+    parser = argparse.ArgumentParser(
+        prog="igagent", description="Agente de comentários do Instagram",
+        epilog="Publicar posts via Buffer: `igagent buffer-canais` e `igagent publicar --help`.",
+    )
     parser.add_argument("cmd", choices=["poll", "review", "send", "run", "status"])
     args = parser.parse_args(argv)
 
