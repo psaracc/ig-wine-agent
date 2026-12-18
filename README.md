@@ -71,6 +71,7 @@ python -m igagent publicar --dry-run \
   post não repete os canais que já publicaram.
 - Várias `--imagem` (até 10) fazem um carrossel. `--story` publica cada imagem como história (sem texto nem crop).
 - O log fica em `data/publicacoes.jsonl`, com os textos, os IDs dos posts no Buffer e o estado por canal.
+- No telemóvel: projeto na app Claude com o conector Buffer; as instruções estão em `mobile/claude-project.md`.
 
 ## Estrutura
 
